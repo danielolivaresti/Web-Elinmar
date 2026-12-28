@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (err) {
         console.error("Error al enviar cotización:", err);
         if (quoteError) {
-          quoteError.textContent = "No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos directamente a daniel.olivares@elinmar.cl.";
+          quoteError.textContent = "No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos directamente a ivonne.sarabia@elinmar.cl.";
           quoteError.classList.remove("hidden");
         }
       } finally {

@@ -5,26 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ingeniería y Servicios Elinmar Ltda. | Chonchi, Chiloé</title>
   <meta name="description" content="Ingeniería y Servicios Elinmar Ltda., Chonchi, Chiloé: plantas de tratamiento Jema JMWC60, maestranza en acero inoxidable y servicios para pontones.">
+  <link rel="canonical" href="https://elinmar.cl/">
+  <meta name="theme-color" content="#010a24">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Ingeniería y Servicios Elinmar Ltda. | Chonchi, Chiloé">
+  <meta property="og:description" content="Ingeniería y Servicios Elinmar Ltda., Chonchi, Chiloé: plantas de tratamiento Jema JMWC60, maestranza en acero inoxidable y servicios para pontones.">
+  <meta property="og:url" content="https://elinmar.cl/">
+  <meta property="og:image" content="https://elinmar.cl/images/maquina-acero-inoxidable.webp">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="images/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            elinmar: { navy: '#010a24', dark: '#03153d', blue: '#071e5c', accent: '#2563eb', light: '#38bdf8' }
-          },
-          fontFamily: { sans: ['Montserrat', 'Roboto', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
@@ -47,7 +43,7 @@
         <a href="equipo.html" class="text-slate-300 hover:text-sky-400 transition-colors">Equipo</a>
         <a href="cotizar.html" class="bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white px-4 py-2 rounded-xl shadow-lg shadow-blue-600/30 font-bold transition-all">Cotiza con Nosotros</a>
       </nav>
-      <button id="menu-btn" class="xl:hidden text-slate-300 hover:text-white p-2">
+      <button id="menu-btn" aria-label="Abrir menú" class="xl:hidden text-slate-300 hover:text-white p-2">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
       </button>
     </div>
@@ -65,8 +61,8 @@
   <!-- HERO STREAMLINED -->
   <section class="relative overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-20 bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white">
     <div class="absolute inset-0 z-0 opacity-25">
-      <video autoplay muted loop playsinline class="w-full h-full object-cover">
-        <source src="images/background-video.mp4" type="video/mp4">
+      <video autoplay muted loop playsinline poster="images/video-portada.webp" class="w-full h-full object-cover">
+        <source src="images/background-video.mp4" type="video/mp4" media="(min-width: 768px)">
       </video>
     </div>
 
@@ -308,7 +304,7 @@
 
   <!-- CHATBOT -->
   <div id="elinmar-chatbot" class="fixed bottom-6 right-6 z-50">
-    <button id="chat-toggle-btn" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-2xl flex items-center justify-center relative transition-transform hover:scale-110 active:scale-95 group">
+    <button id="chat-toggle-btn" aria-label="Conversar con Flamy" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-2xl flex items-center justify-center relative transition-transform hover:scale-110 active:scale-95 group">
       <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
     </button>
@@ -321,7 +317,7 @@
             <span class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea (Chonchi)</span>
           </div>
         </div>
-        <button id="chat-close-btn" class="text-slate-400 hover:text-white p-1">✕</button>
+        <button id="chat-close-btn" aria-label="Cerrar conversación" class="text-slate-400 hover:text-white p-1">✕</button>
       </div>
       <div id="chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs text-slate-300">
         <div class="bg-slate-900 p-3 rounded-2xl border border-slate-800 max-w-[85%] text-white">
@@ -329,7 +325,7 @@
         </div>
       </div>
       <div class="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
-        <input id="chat-input" type="text" placeholder="Escribe tu consulta aquí..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+        <input id="chat-input" aria-label="Escribe tu consulta" type="text" placeholder="Escribe tu consulta aquí..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
         <button id="chat-send-btn" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all">Enviar</button>
       </div>
     </div>
