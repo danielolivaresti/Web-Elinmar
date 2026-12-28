@@ -355,8 +355,8 @@ header nav {
   .card-lift:hover .card-lift__arrow { transform: translateX(4px); }
 }
 
-/* Aparición al hacer scroll (una sola vez). Solo se oculta si el JS está activo. */
-.js-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+/* Entrada al hacer scroll (una sola vez). El contenido nunca se oculta: solo se desplaza. */
+.js-reveal [data-reveal] { transform: translateY(16px); transition: transform 600ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
 .js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
 
 /* Cómo trabajamos: la línea se dibuja y los pasos aparecen en orden */
@@ -384,3 +384,50 @@ header nav {
   .floating-mascot { animation: none; }
 }
 @keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* === PROCESO ANIMADO (inicio) === */
+.pr-escena { position: relative; aspect-ratio: 2 / 1; border-radius: 1rem; overflow: hidden; background: #16386b; }
+.pr-svg { display: block; width: 100%; height: 100%; }
+.pr-particulas, .pr-nombres { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pr-ola { animation: prMar 3.5s linear infinite; }
+#proceso[data-fase="2"] .pr-nivel .pr-ola, #proceso[data-fase="3"] .pr-nivel .pr-ola { animation-duration: 1.1s; }
+.pr-mar2 { animation-duration: 7s; animation-direction: reverse; }
+.pr-llama3 { animation-duration: .13s; }
+.pr-pausa { z-index: 1; position: absolute; bottom: .75rem; right: .75rem; min-height: 40px; padding: 0 1rem; border-radius: .6rem; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff; }
+.pr-pausa:hover { background: #e2e8f0; }
+.pr-flujo { fill: none; stroke-width: 8; stroke-dasharray: 16 9; animation: prFlujo .7s linear infinite; }
+.pr-txt text { font: 700 16px 'Montserrat', sans-serif; fill: #fff; paint-order: stroke; stroke: #0b1f3f; stroke-width: 5px; stroke-linejoin: round; }
+.pr-solido { fill: #3d2b10; stroke: #7a5c2a; animation: prCaer 2.2s ease-in var(--d) infinite; transform-box: fill-box; transform-origin: center; }
+.pr-aspa { transform-box: fill-box; transform-origin: center; animation: prGiro 1s linear infinite; }
+.pr-fan { animation-duration: .6s; }
+#proceso:not([data-fase="0"]) .pr-aspa:not(.pr-fan), #proceso[data-fase="0"] .pr-fan { animation-play-state: paused; }
+.pr-brillo { animation: prBrillo 1.4s ease-in-out infinite alternate; }
+.pr-llama { transform-box: fill-box; transform-origin: right center; animation: prLlama .28s ease-in-out infinite alternate; }
+.pr-llama2 { animation-duration: .2s; }
+.pr-mar { animation: prMar 4s linear infinite; }
+.pr-luz { animation: prBrillo .6s linear infinite alternate; }
+/* Cada elemento aparece solo en sus pasos */
+#proceso [class*="en-"] { visibility: hidden; }
+#proceso[data-fase="0"] .en-0, #proceso[data-fase="1"] .en-1, #proceso[data-fase="2"] .en-2, #proceso[data-fase="3"] .en-3 { visibility: visible; }
+#proceso:not(.is-on) .pr-svg *, #proceso.is-paused .pr-svg * { animation-play-state: paused; }
+
+.pr-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.25rem; }
+.pr-paso { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; text-align: left; min-height: 44px; }
+.pr-barra { display: block; height: 4px; border-radius: 4px; background: #cbd5e1; overflow: hidden; }
+.pr-barra span { display: block; height: 100%; background: #2563eb; transform: scaleX(0); transform-origin: left; }
+.pr-tit { display: flex; gap: .5rem; margin-top: .75rem; font-weight: 700; color: #475569; }
+.pr-paso[aria-current] .pr-tit, .pr-paso:hover .pr-tit { color: #1d4ed8; }
+.pr-nom, .pr-desc { display: none; }
+.pr-leyenda { min-height: 7.5rem; margin-top: .25rem; color: #475569; line-height: 1.6; }
+.pr-leyenda strong { color: #0f172a; }
+@media (max-width: 639px) { .pr-escena { aspect-ratio: 4 / 3; } .pr-pausa { font-size: 13px; } }
+@media (min-width: 640px) { .pr-nom { display: inline; } .pr-leyenda { min-height: 4rem; margin-top: .75rem; } }
+@media (min-width: 1024px) { .pr-pasos { gap: 2rem; } .pr-desc { display: block; margin-top: .5rem; font-size: 14px; line-height: 1.6; color: #475569; } .pr-leyenda { display: none; } }
+
+@keyframes prFlujo { to { stroke-dashoffset: -25; } }
+@keyframes prGiro { to { transform: rotate(360deg); } }
+@keyframes prCaer { 0% { transform: translateY(0); } 85% { transform: translateY(78px) rotate(160deg); opacity: 1; } 100% { transform: translateY(90px) rotate(200deg) scale(.2); opacity: 0; } }
+@keyframes prBrillo { from { opacity: .7; } to { opacity: 1; } }
+@keyframes prLlama { from { transform: scale(.86, .85); } to { transform: scale(1.05, 1.08); } }
+@keyframes prMar { to { transform: translateX(100px); } }
+@media (prefers-reduced-motion: reduce) { .pr-svg * { animation-play-state: paused !important; } }

@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const file = cvForm.querySelector('input[type="file"]');
       if (file && file.files[0] && file.files[0].size > MAX_CV_MB * 1024 * 1024) {
         e.preventDefault();
-        alert(`El archivo supera los ${MAX_CV_MB} MB. Por favor adjunta una versión más liviana (PDF recomendado).`);
+        alert(`El archivo supera los ${MAX_CV_MB} MB. Adjunte una versión más liviana (PDF recomendado).`);
         return;
       }
       const btn = cvForm.querySelector('button[type="submit"]');
@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (err) {
         console.error("Error al enviar cotización:", err);
         if (quoteError) {
-          quoteError.textContent = "No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos directamente a ivonne.sarabia@elinmar.cl.";
+          quoteError.textContent = "No pudimos enviar su solicitud. Inténtelo nuevamente o escriba a ivonne.sarabia@elinmar.cl.";
           quoteError.classList.remove("hidden");
         }
       } finally {
@@ -183,20 +183,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Respuestas del asistente por palabras clave (sin tildes y en minúsculas)
   const CHAT_KB = [
-    { k: ["precio", "valor", "cuesta", "costo", "cuanto sale", "cuanto vale", "tarifa", "cotiz", "presupuesto"], r: "Cada proyecto se cotiza según capacidad, ubicación y requerimientos. Completa el formulario y te enviamos una propuesta técnica y comercial.", link: "cotizar.html", label: "Solicitar cotización" },
-    { k: ["planta", "jema", "jmwc60", "aguas negras", "tratamiento", "vapor"], r: "Fabricamos la planta de tratamiento de aguas negras Jema JMWC60 de 50 L/h: sistema estanco, vapor limpio, estanque triturador previo y monitoreo desde la oficina.", link: "planta.html", label: "Ver planta JMWC60" },
+    { k: ["precio", "valor", "cuesta", "costo", "cuanto sale", "cuanto vale", "tarifa", "cotiz", "presupuesto"], r: "Cada proyecto se cotiza según capacidad, ubicación y requerimientos. Complete el formulario y le enviamos una propuesta.", link: "cotizar.html", label: "Solicitar cotización" },
+    { k: ["planta", "jema", "jmwc60", "aguas negras", "tratamiento", "vapor"], r: "Fabricamos la planta de tratamiento de aguas negras Jema JMWC60 de 50 litros por hora, con estanque triturador previo y supervisión desde la oficina del pontón.", link: "planta.html", label: "Ver planta JMWC60" },
     { k: ["mantencion", "mantenciones", "reparacion", "falla", "soporte"], r: "Realizamos mantenciones preventivas y correctivas en terreno, incluidos centros en alta mar.", link: "servicios.html", label: "Ver servicios" },
     { k: ["ponton", "pontones", "sala tecnica", "electromecanic", "centro de cultivo", "salmon"], r: "Fabricamos, montamos y mantenemos equipos y salas técnicas para pontones habitacionales de centros de cultivo.", link: "servicios.html", label: "Ver servicios" },
     { k: ["taller", "acero", "inoxidable", "aisi", "316", "maestranza", "soldadura"], r: "Contamos con maestranza propia en Chonchi, especializada en acero inoxidable AISI 316L y con pruebas hidráulicas en taller.", link: "servicios.html#taller", label: "Ver taller" },
-    { k: ["trabajo", "trabajar", "empleo", "cv", "curriculum", "postular", "postulacion", "vacante"], r: "Recibimos currículums para áreas técnicas, operativas y administrativas en Chonchi.", link: "trabaja.html", label: "Enviar mi CV" },
-    { k: ["telefono", "celular", "whatsapp", "llamar", "correo", "email", "mail", "contacto", "hablar"], r: "En nuestro directorio encontrarás el correo y teléfono de cada encargado.", link: "equipo.html", label: "Ver directorio" },
+    { k: ["trabajo", "trabajar", "empleo", "cv", "curriculum", "postular", "postulacion", "vacante"], r: "Recibimos currículums para áreas técnicas, operativas y administrativas en Chonchi.", link: "trabaja.html", label: "Enviar currículum" },
+    { k: ["telefono", "celular", "whatsapp", "llamar", "correo", "email", "mail", "contacto", "hablar"], r: "Puede escribir a Ivonne Sarabia por WhatsApp o ver los datos de cada encargado.", link: "https://wa.me/56996996424?text=Hola%2C%20quisiera%20consultar%20por%20la%20planta%20JMWC60.", label: "Escribir por WhatsApp", link2: "equipo.html", label2: "Ver contactos" },
     { k: ["cobertura", "zona", "region", "aysen", "palena", "los lagos", "llegan", "viajan"], r: "Atendemos Chiloé, el resto de la Región de Los Lagos (incluida Palena) y la Región de Aysén. Otras zonas, a consultar.", link: "cotizar.html", label: "Consultar mi zona" },
     { k: ["ubicacion", "donde", "direccion", "chonchi", "oficina"], r: "Estamos en Chonchi, Chiloé, donde se encuentran nuestra oficina y taller.", link: "nosotros.html", label: "Conocer Elinmar" },
-    { k: ["flamy", "mascota"], r: "¡Soy Flamy, el supervisor oficial de Elinmar! Estoy aquí para orientarte por el sitio." },
-    { k: ["gracias", "chao", "adios", "listo"], r: "¡Con gusto! Si necesitas algo más, aquí estaré." },
-    { k: ["hola", "buenas", "buenos dias", "buenas tardes"], r: "¡Hola! Puedo orientarte sobre la planta Jema JMWC60, servicios en pontones, nuestro taller, cotizaciones o postulaciones." }
+    { k: ["flamy", "mascota"], r: "Soy Flamy, la mascota de Elinmar. Le ayudo a encontrar información en el sitio." },
+    { k: ["gracias", "chao", "adios", "listo"], r: "Con gusto. Si necesita algo más, escríbame." },
+    { k: ["hola", "buenas", "buenos dias", "buenas tardes"], r: "Hola. Puedo orientarle sobre la planta Jema JMWC60, servicios en pontones, nuestro taller, cotizaciones o postulaciones." }
   ];
-  const CHAT_FALLBACK = { r: "No estoy seguro de haber entendido. Puedes pedir una cotización o escribir directamente a nuestro equipo.", link: "cotizar.html", label: "Solicitar cotización", link2: "equipo.html", label2: "Ver directorio" };
+  const CHAT_FALLBACK = { r: "No estoy seguro de haber entendido. Puede pedir una cotización o escribir a nuestro equipo.", link: "cotizar.html", label: "Solicitar cotización", link2: "equipo.html", label2: "Ver contactos" };
 
   const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const findAnswer = (text) => {
@@ -381,4 +381,143 @@ document.addEventListener("DOMContentLoaded", () => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -80px 0px" });
   items.forEach((el) => io.observe(el));
+})();
+
+// Secciones en borrador: visibles solo al trabajar en local, nunca en elinmar.cl
+if (["127.0.0.1", "localhost"].includes(location.hostname)) {
+  document.querySelectorAll("[data-borrador]").forEach((el) => { el.hidden = false; });
+}
+
+// Proceso animado del inicio: avanza solo, mueve la cámara y se puede pausar o elegir un paso
+(() => {
+  const root = document.getElementById("proceso");
+  if (!root) return;
+  const svgs = root.querySelectorAll(".pr-svg");
+  const pasos = [...root.querySelectorAll(".pr-paso")];
+  const leyendas = [...root.querySelectorAll("[data-leyenda]")];
+  const pausa = root.querySelector(".pr-pausa");
+  const DURACION = [8000, 7000, 8000, 8000];
+  const CAMARA = {
+    ancha: [[10, 150, 700, 350], [340, 165, 640, 320], [375, 165, 560, 280], [150, 0, 870, 435]],
+    chica: [[25, 155, 392, 294], [440, 165, 400, 300], [385, 165, 380, 285], [345, 0, 460, 345]]
+  };
+  const chica = window.matchMedia("(max-width: 639px)");
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fase = 0, pasado = 0, antes = 0, visible = false, pausado = reducido;
+  let vista = null, desde = null, inicioCamara = 0;
+
+  // Partículas en las mismas coordenadas del dibujo: restos, chispas, burbujas, sedimento y vapor
+  const lienzo = root.querySelector(".pr-particulas");
+  const ctx = lienzo.getContext("2d");
+  const nivelAgua = root.querySelector(".pr-nivel");
+  const NIVEL = [268, 268, 280, 292];
+  const az = (a, b) => a + Math.random() * (b - a);
+  const restos = Array.from({ length: 70 }, () => ({ a: az(0, 6.3), r: az(8, 80), t: az(.8, 2.8), v: az(.6, 1.4), c: ["#2f210b", "#5d4519", "#b0915a"][Math.floor(az(0, 3))] }));
+  const pompa = document.createElement("canvas");
+  pompa.width = pompa.height = 64;
+  const pc = pompa.getContext("2d"), pg = pc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  pg.addColorStop(0, "rgba(255,255,255,.9)"); pg.addColorStop(.5, "rgba(255,255,255,.35)"); pg.addColorStop(1, "rgba(255,255,255,0)");
+  pc.fillStyle = pg; pc.fillRect(0, 0, 64, 64);
+  let vivas = [], deuda = {}, nivel = 340;
+
+  const nacer = (tipo, porSegundo, dt, crear) => {
+    deuda[tipo] = (deuda[tipo] || 0) + porSegundo * dt;
+    while (deuda[tipo] >= 1) { deuda[tipo]--; vivas.push({ tipo, e: 0, ...crear() }); }
+  };
+  const mover = (dt) => {
+    nivel += Math.max(-14 * dt, Math.min(14 * dt, NIVEL[fase] - nivel));
+    nivelAgua.setAttribute("transform", `translate(0 ${(nivel - 268).toFixed(1)})`);
+    restos.forEach((p) => { p.a += p.v * dt * (fase === 0 ? 3.2 : .25); });
+    if (fase === 0) nacer("gota", 40, dt, () => ({ x: 175 + az(-8, 8), y: 303, vx: az(-45, 45), vy: az(-75, -25), t: az(1, 2.4), vida: .7 }));
+    if (fase >= 1) nacer("chispa", 60, dt, () => ({ x: 722, y: 330 + az(-13, 13), vx: az(-260, -130), vy: az(-9, 9), t: az(.7, 1.9), vida: az(.6, 1.4) }));
+    if (fase >= 1) nacer("burbuja", fase === 1 ? 10 : 75, dt, () => {
+      const abajo = Math.random() < .25;
+      return { x: abajo ? az(410, 446) : az(458, 720), y: abajo ? 380 : 301, vy: az(-62, -28), t: fase === 1 ? az(.8, 1.8) : az(1, 4.6), f: az(0, 6.3), vida: 5 };
+    });
+    if (fase >= 2) {
+      nacer("lodo", 16, dt, () => ({ x: az(415, 715), y: az(360, 366), vy: az(8, 18), t: az(.8, 2), vida: 1.6 }));
+      nacer("vaho", 16, dt, () => ({ x: az(420, 710), y: nivel - 2, vy: az(-24, -10), t: az(9, 15), f: az(0, 6.3), vida: az(1.8, 3) }));
+    }
+    if (fase === 3) nacer("vapor", 34, dt, () => ({ x: 565 + az(-9, 9), y: 212, vx: 0, vy: az(-105, -80), t: az(9, 13), f: az(0, 6.3), vida: az(3.4, 5) }));
+    vivas.forEach((p) => {
+      p.e += dt;
+      if (p.tipo === "gota") { p.vy += 230 * dt; if (p.y > 306) p.e = 9; }
+      if (p.tipo === "burbuja") { p.x += Math.sin(p.e * 7 + p.f) * 9 * dt; p.t += .5 * dt; if (p.y < nivel + 2) p.e = 9; }
+      if (p.tipo === "vaho") { p.t += 6 * dt; p.x += Math.sin(p.e * 2 + p.f) * 8 * dt; if (fase === 3) p.x += (565 - p.x) * .5 * dt; }
+      if (p.tipo === "vapor" && p.y < 60) { p.vy += (-22 - p.vy) * 1.6 * dt; p.vx += (34 - p.vx) * .7 * dt; p.x += Math.sin(p.e * 2.4 + p.f) * 12 * dt; p.t += 11 * dt; }
+      p.x += (p.vx || 0) * dt; p.y += (p.vy || 0) * dt;
+      if (p.tipo === "lodo" && p.y > 385) p.e = 9;
+    });
+    vivas = vivas.filter((p) => p.e < p.vida);
+  };
+  const recorte = (x, y, w, h, dibujar) => { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); dibujar(); ctx.restore(); };
+  const punto = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); };
+  const nube = (p, a) => { ctx.globalAlpha = a; ctx.drawImage(pompa, p.x - p.t, p.y - p.t, p.t * 2, p.t * 2); };
+  const pintar = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5), w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
+    if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+    const k = w / vista[2], de = (t) => vivas.filter((p) => p.tipo === t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(k, 0, 0, k, -vista[0] * k, -vista[1] * k);
+    recorte(106, 306, 138, 88, () => restos.forEach((p) => { ctx.globalAlpha = .8; ctx.fillStyle = p.c; punto(175 + Math.cos(p.a) * p.r, 352 + Math.sin(p.a) * p.r * .72, p.t); }));
+    recorte(106, 256, 138, 138, () => { ctx.fillStyle = "#a1834a"; ctx.globalAlpha = .9; de("gota").forEach((p) => punto(p.x, p.y, p.t)); });
+    recorte(406, 216, 318, 178, () => {
+      ctx.fillStyle = "#3a2810"; ctx.globalAlpha = .85; de("lodo").forEach((p) => punto(p.x, p.y, p.t));
+      ctx.lineWidth = .9;
+      de("burbuja").forEach((p) => {
+        ctx.globalAlpha = Math.min(p.e * 5, .9); ctx.fillStyle = "rgba(210,240,245,.28)"; ctx.strokeStyle = "rgba(240,252,255,.85)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.t, 0, 6.3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fff"; punto(p.x - p.t * .35, p.y - p.t * .35, p.t * .22);
+      });
+      de("vaho").forEach((p) => nube(p, .55 * Math.sin(Math.PI * p.e / p.vida)));
+    });
+    recorte(456, 308, 270, 44, () => {
+      ctx.globalCompositeOperation = "lighter";
+      de("chispa").forEach((p) => { const v = p.e / p.vida; ctx.globalAlpha = 1 - v; ctx.fillStyle = v < .35 ? "#fff3b0" : v < .7 ? "#ffb02e" : "#ff5a1f"; punto(p.x, p.y, p.t); });
+    });
+    const vapor = de("vapor");
+    recorte(548, 62, 34, 154, () => vapor.forEach((p) => { if (p.y > 56) nube(p, .8); }));
+    vapor.forEach((p) => { if (p.y <= 62) nube(p, .8 * Math.max(0, 1 - p.e / p.vida)); });
+    ctx.globalAlpha = 1;
+  };
+
+  const destino = () => CAMARA[chica.matches ? "chica" : "ancha"][fase];
+  const encuadrar = (v) => { vista = v; const caja = v.map((n) => n.toFixed(1)).join(" "); svgs.forEach((s) => s.setAttribute("viewBox", caja)); };
+  const barras = () => pasos.forEach((p, i) => {
+    p.querySelector(".pr-barra span").style.transform = `scaleX(${i < fase ? 1 : i > fase ? 0 : reducido ? 1 : Math.min(pasado / DURACION[i], 1)})`;
+  });
+  const boton = () => { pausa.textContent = pausado ? "Reproducir" : "Pausar"; root.classList.toggle("is-paused", pausado); };
+  const ir = (n) => {
+    if (n > 0 && nivel > 296) nivel = 280; // al saltar de paso, el estanque ya está lleno
+    fase = n; pasado = 0; root.dataset.fase = n;
+    pasos.forEach((p, i) => i === n ? p.setAttribute("aria-current", "step") : p.removeAttribute("aria-current"));
+    leyendas.forEach((l, i) => { l.hidden = i !== n; });
+    if (reducido) { encuadrar(destino()); vivas = []; nivel = NIVEL[n]; for (let i = 0; i < 90; i++) mover(.033); pintar(); } else { desde = vista; inicioCamara = performance.now(); }
+    barras();
+  };
+  const cuadro = (t) => {
+    if (!visible) return;
+    const dt = Math.min(t - antes, 1000); antes = t;
+    if (desde) {
+      const x = Math.min(Math.max((t - inicioCamara) / 1100, 0), 1), e = x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, d = destino();
+      encuadrar(desde.map((n, i) => n + (d[i] - n) * e));
+      if (x === 1) desde = null;
+    }
+    if (!pausado) for (let r = Math.min(dt, 300); r > 0; r -= 40) mover(Math.min(r, 40) / 1000);
+    pintar();
+    if (!pausado) { pasado += dt; if (pasado >= DURACION[fase]) ir((fase + 1) % 4); else barras(); }
+    requestAnimationFrame(cuadro);
+  };
+
+  encuadrar(destino()); boton(); barras();
+  if (reducido) ir(0);
+  if (reducido) pausa.hidden = true;
+  chica.addEventListener("change", () => { desde = null; encuadrar(destino()); });
+  pasos.forEach((p) => p.addEventListener("click", () => { if (!reducido) { pausado = false; boton(); } ir(+p.dataset.ir); }));
+  pausa.addEventListener("click", () => { pausado = !pausado; boton(); });
+  new IntersectionObserver(([e]) => {
+    const ahora = e.isIntersecting;
+    if (ahora && !visible) { visible = true; antes = performance.now(); root.classList.add("is-on"); requestAnimationFrame(cuadro); }
+    else if (!ahora) { visible = false; root.classList.remove("is-on"); }
+  }, { threshold: 0.25 }).observe(root);
 })();
