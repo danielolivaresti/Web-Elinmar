@@ -391,7 +391,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!root) return;
   const lienzo = root.querySelector(".pr-lienzo"), g = lienzo.getContext("2d"), foto = root.querySelector(".pr-escena img");
   const pasos = [...root.querySelectorAll(".pr-paso")], leyendas = [...root.querySelectorAll("[data-leyenda]")];
-  const pausa = root.querySelector(".pr-pausa");
   const DURACION = [8000, 8000, 8000, 13000], CIELO = 1500;
   // La cámara se acerca a cada paso: [x, y, ancho]. El último sigue al vapor hasta afuera del pontón.
   const CAMARA = {
@@ -587,7 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Nombres: [texto, punto, posición del cartel, 1 o posición propia en celular] ---
   const NOMBRES = [
     [["Aguas negras", P(-215, 42, 158), [150, 215], 1], ["Estanque triturador", P(-178, 0, 102), [330, 330], 0], ["Aspas", P(-155, 0, 41), [250, 850], 1], ["Bomba", P(-56, 12, 14), [985, 850], [560, 860]], ["Válvula", P(-12, -18, 62), [905, 585], 0]],
-    [["Quemador", P(208, 20, 62), [2090, 950], [2090, 330]], ["Fuego dentro del cilindro", P(120, 17, 52), [1520, 1035], 1], ["Agua", P(44, 0, 60), [1060, 950], 0]],
+    [["Quemador", P(208, 20, 62), [2090, 400], [2090, 330]], ["Fuego dentro del cilindro", P(120, 17, 52), [1520, 1035], 1], ["Agua", P(44, 0, 60), [1060, 950], 0]],
     [["Vapor", P(98, 34, 104), [1170, 350], [1200, 400]], ["Agua hirviendo", P(96, 0, 74), [1240, 915], [1290, 1000]], ["Lodos", P(158, 0, 34), [1760, 930], [1700, 1020]]],
     [["Tomas de vapor", P(166, 47, 150), [2060, 250], [1880, 400]], ["Gases del quemador", P(60, 38, 100), [1090, 330], 0], ["Ducto principal", P(60, 47, 190), [1080, 90], [1200, 60]]],
     [["Caño de salida", P(60, 47, 395), [1000, -870], 1], ["Vapor al aire libre", [1640, -1265], [1900, -1010], [1800, -1010]], ["Cubierta del pontón", P(-60, 112, 276), [420, -300], [720, -270]]]
@@ -608,7 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // --- Control ---
-  let fase = 0, pasado = 0, antes = 0, visible = false, pausado = reducido, vista, desde = null, inicio = 0;
+  let fase = 0, pasado = 0, antes = 0, visible = false, vista, desde = null, inicio = 0;
   const suave = (x) => x * x * (3 - 2 * x), acercar = (x) => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
   const ver = { tanque: 1, planta: 0, entrada: 1, agua: 1, tomas: 0, ducto: 0 };
   const SUBE = 3000, LLEGA = 7400;                                // momento en que la cámara sube con el vapor y llega afuera
@@ -642,7 +641,6 @@ document.addEventListener("DOMContentLoaded", () => {
     g.globalAlpha = 1; return true;
   };
   const barras = () => pasos.forEach((p, i) => { p.querySelector(".pr-barra span").style.transform = `scaleX(${i < fase ? 1 : i > fase ? 0 : reducido ? 1 : Math.min(pasado / DURACION[i], 1)})`; });
-  const boton = () => { pausa.textContent = pausado ? "Reproducir" : "Pausar"; };
   const quieta = () => { for (const n in ver) ver[n] = ABIERTO[fase][n] || 0; vista = destino(); t = 5; if (!pintar()) foto.addEventListener("load", quieta, { once: true }); };
   const ir = (n) => {
     desde = vista; inicio = performance.now(); fase = n; pasado = 0; root.dataset.fase = n;
@@ -656,15 +654,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const meta = destino();
     if (desde) { const x = lim((ahora - inicio) / 1700, 0, 1), e = acercar(x); vista = desde.map((n, i) => mezcla(n, meta[i], e)); if (x === 1) desde = null; } else vista = meta;
     for (const n in ver) { const m = ABIERTO[fase][n] || 0; ver[n] += lim(m - ver[n], -dt / 1100, dt / 1100); }
-    if (!pausado) t += dt / 1000;
-    if (pintar() && !pausado) { pasado += dt; if (pasado >= DURACION[fase]) ir((fase + 1) % 4); else barras(); }
+    t += dt / 1000;
+    if (pintar()) { pasado += dt; if (pasado >= DURACION[fase]) ir((fase + 1) % 4); else barras(); }
     requestAnimationFrame(cuadro);
   };
-  vista = destino(); boton(); barras();
-  if (reducido) { pausa.hidden = true; quieta(); Object.values(tapas).forEach((c) => c.img.addEventListener("load", quieta)); window.addEventListener("resize", quieta); }
+  vista = destino(); barras();
+  if (reducido) { quieta(); Object.values(tapas).forEach((c) => c.img.addEventListener("load", quieta)); window.addEventListener("resize", quieta); }
   chica.addEventListener("change", () => { desde = null; if (reducido) quieta(); });
-  pasos.forEach((p) => p.addEventListener("click", () => { if (!reducido) { pausado = false; boton(); } ir(+p.dataset.ir); }));
-  pausa.addEventListener("click", () => { pausado = !pausado; boton(); });
+  pasos.forEach((p) => p.addEventListener("click", () => ir(+p.dataset.ir)));
   if (!reducido) new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !visible) { visible = true; antes = performance.now(); requestAnimationFrame(cuadro); } else if (!e.isIntersecting) visible = false;
   }, { threshold: 0.15 }).observe(root);
